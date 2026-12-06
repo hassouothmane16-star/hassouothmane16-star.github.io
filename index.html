@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hassou Othmane · Ingénieur Électromécanique, Digitalisation Industrielle</title>
+<meta name="description" content="Élève ingénieur en Génie Électromécanique, option Digitalisation Industrielle, à l'ENSAM Meknès. Automatisme, supervision, IIoT et cybersécurité OT. Disponible pour un PFE de 6 mois en 2027.">
+<meta property="og:title" content="Hassou Othmane · Digitalisation industrielle">
+<meta property="og:description" content="Automatisme, supervision, IIoT et cybersécurité OT. Disponible pour un PFE de 6 mois en 2027.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/photo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%235ccbff' text-anchor='middle'%3EOH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000; --bg2:#05080d; --card:#0a0f17; --card2:#0d1520; --line:#1a2533; --line2:#243447;
+    --text:#ffffff; --body:#d6e2ee; --muted:#8fa3b8; --sky:#5ccbff; --sky2:#a5e3ff; --sky-deep:#0ea5e9; --on-sky:#00131f;
+    --radius:14px; --max:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:100px}
+  body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--sky);color:var(--on-sky)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.1;font-weight:600}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  :focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+  .skip{position:absolute;left:-999px;top:10px;background:var(--sky);color:var(--on-sky);padding:8px 14px;border-radius:6px;z-index:100;font-weight:700}
+  .skip:focus{left:10px}
+  svg.ic{width:18px;height:18px;flex:none}
+
+  /* BANDEAU IHM */
+  .hmi{background:var(--bg2);border-bottom:1px solid var(--line);font-family:"IBM Plex Mono";font-size:.7rem;color:var(--muted);letter-spacing:.5px}
+  .hmi .wrap{display:flex;gap:22px;align-items:center;height:32px;overflow:hidden;white-space:nowrap}
+  .hmi .ok{color:var(--sky)}
+  .hmi .led{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sky);margin-right:6px;box-shadow:0 0 8px var(--sky)}
+  .hmi .right{margin-left:auto}
+
+  /* NAV */
+  nav.top{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .mark{width:40px;height:40px;flex:none}
+  .logo b{display:block;font-family:"Chakra Petch";font-weight:600;font-size:1.05rem;letter-spacing:.5px;line-height:1.1}
+  .logo small{display:block;font-family:"IBM Plex Mono";font-size:.6rem;color:var(--sky);letter-spacing:1.5px}
+  .links{display:flex;align-items:center;gap:4px;font-size:.86rem}
+  .links a{color:var(--muted);padding:8px 12px;border-radius:6px;position:relative}
+  .links a:hover{color:var(--text)}
+  .links a.active{color:var(--text)}
+  .links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--sky);box-shadow:0 0 10px var(--sky)}
+  .links a .n{font-family:"IBM Plex Mono";font-size:.7rem;color:var(--sky);margin-right:5px}
+  .tools{display:flex;gap:8px;align-items:center}
+  .nav-cv{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem;background:var(--sky);color:var(--on-sky);padding:9px 14px;border-radius:6px}
+  .nav-cv:hover{background:var(--sky2)}
+  .icon-btn{width:40px;height:40px;display:none;place-items:center;background:none;border:1px solid var(--line2);border-radius:6px;color:var(--text);cursor:pointer}
+  .icon-btn svg{width:20px;height:20px}
+
+  /* HERO */
+  .hero{position:relative;padding:84px 0 70px;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line2) 1px,transparent 1px);background-size:26px 26px;opacity:.55;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
+  .hero::after{content:"";position:absolute;width:720px;height:720px;right:-200px;top:-260px;background:radial-gradient(closest-side,rgba(92,203,255,.18),transparent);pointer-events:none}
+  .net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+  .net .ln{stroke:var(--line2);stroke-width:1.2;fill:none}
+  .net .node rect{fill:var(--bg);stroke:var(--line2)}
+  .net .node text{fill:var(--muted);font-family:"IBM Plex Mono";font-size:10px;letter-spacing:1px}
+  .net .fw rect{stroke:var(--sky)}
+  .net .fw text{fill:var(--sky)}
+  .net .pk{fill:var(--sky);filter:drop-shadow(0 0 4px var(--sky))}
+  .hero > .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+  .tag{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono";font-size:.74rem;color:var(--sky);border:1px solid rgba(92,203,255,.4);background:rgba(92,203,255,.06);padding:7px 12px;border-radius:4px;margin-bottom:26px;letter-spacing:.5px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 10px var(--sky)}
+  .hero h1{font-size:clamp(3.2rem,8.4vw,6.4rem);font-weight:700;letter-spacing:-.01em;line-height:.9;text-transform:uppercase}
+  .hero h1 .l2{display:block;color:transparent;-webkit-text-stroke:2px var(--sky);text-shadow:0 0 40px rgba(92,203,255,.25)}
+  .term{font-family:"IBM Plex Mono";font-size:.95rem;color:var(--text);margin:24px 0 6px;min-height:1.6em}
+  .term .p{color:var(--sky)}
+  .term .cur{display:inline-block;width:9px;height:1.05em;background:var(--sky);vertical-align:-2px;margin-left:2px}
+  .hero .loc{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--muted);font-family:"IBM Plex Mono";margin-bottom:18px;letter-spacing:.5px}
+  .hero .role{font-size:1.08rem;color:var(--body);margin-bottom:30px;max-width:560px}
+  .hero .role b{color:var(--text);font-weight:700}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:6px;font-weight:700;font-size:.92rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,border-color .2s,color .2s,background .2s}
+  .btn.primary{background:var(--sky);color:var(--on-sky)}
+  .btn.primary:hover{background:var(--sky2);box-shadow:0 0 28px rgba(92,203,255,.45)}
+  .btn.ghost{border-color:var(--line2);color:var(--text);background:rgba(0,0,0,.4)}
+  .btn.ghost:hover{border-color:var(--sky);color:var(--sky)}
+  .portrait{position:relative;justify-self:end;width:min(390px,100%)}
+  .portrait .frame{position:relative;overflow:hidden;background:var(--card);aspect-ratio:4/5;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+  .portrait .border{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .portrait .border path{fill:none;stroke:var(--sky);stroke-width:1.5}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+  .portrait .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:14px 18px 14px 44px;font-family:"IBM Plex Mono";font-size:.7rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.88));letter-spacing:1px}
+  .portrait .cap b{color:var(--sky);font-weight:500}
+  .corner{position:absolute;width:22px;height:22px;border-color:var(--sky);border-style:solid}
+  .corner.c-tl{left:-12px;top:-12px;border-width:2px 0 0 2px}
+  .corner.c-br{right:-12px;bottom:-12px;border-width:0 2px 2px 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;grid-column:1/-1;border:1px solid var(--line);background:rgba(5,8,13,.8)}
+  .stat{padding:20px 22px;position:relative}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat::before{content:attr(data-tag);display:block;font-family:"IBM Plex Mono";font-size:.62rem;color:var(--muted);letter-spacing:1.5px;margin-bottom:6px}
+  .stat b{display:block;font-family:"Chakra Petch";font-size:1.9rem;color:var(--sky);line-height:1.1;font-weight:600;text-shadow:0 0 18px rgba(92,203,255,.35)}
+  .stat span{font-size:.84rem;color:var(--body)}
+
+  @media (prefers-reduced-motion:no-preference){
+    .dot,.hmi .led{animation:pulse 2s infinite}
+    .term .cur{animation:blink 1s steps(1) infinite}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+    .card{transition:transform .25s,border-color .25s,box-shadow .25s}
+    .card:hover{transform:translateY(-3px)}
+  }
+  @media (prefers-reduced-motion:reduce){ .net .pk{display:none} }
+  @keyframes pulse{50%{opacity:.35}}
+  @keyframes blink{50%{opacity:0}}
+
+  /* SECTIONS */
+  section{padding:92px 0}
+  section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:38px}
+  .sec-head .kicker{font-family:"IBM Plex Mono";font-size:.74rem;color:var(--sky);letter-spacing:2px}
+  .sec-head .kicker::before{content:"[ "}.sec-head .kicker::after{content:" ]"}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.8rem);margin-top:8px;text-transform:uppercase;letter-spacing:.5px}
+  .sec-head p{color:var(--muted);margin-top:8px;max-width:620px}
+  .sec-head .count{font-family:"IBM Plex Mono";font-size:.76rem;color:var(--sky);border:1px solid var(--line2);padding:6px 12px;border-radius:4px}
+
+  /* FILTERS + PROJECTS */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .filters button{background:transparent;border:1px solid var(--line2);color:var(--muted);padding:8px 14px;border-radius:4px;font-size:.84rem;cursor:pointer;font-family:inherit;font-weight:600}
+  .filters button:hover{color:var(--text);border-color:var(--muted)}
+  .filters button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--on-sky)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .card:hover{border-color:rgba(92,203,255,.55);box-shadow:0 0 0 1px rgba(92,203,255,.15),0 18px 50px rgba(0,0,0,.6)}
+  .card[hidden]{display:none}
+  .card.featured{grid-column:1/-1;display:grid;grid-template-columns:1.05fr 1fr}
+  .card.featured .thumb{height:auto;min-height:330px;border-bottom:none;border-left:1px solid var(--line);order:2}
+  .thumb{height:170px;position:relative;display:grid;place-items:center;border-bottom:1px solid var(--line);color:var(--sky);overflow:hidden;
+    background:radial-gradient(circle at 50% 55%,rgba(92,203,255,.16),transparent 60%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/22px 22px,#03060a}
+  .thumb > svg{width:58px;height:58px;filter:drop-shadow(0 0 12px rgba(92,203,255,.55))}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card-body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .meta{font-family:"IBM Plex Mono";font-size:.68rem;color:var(--sky);letter-spacing:1px;text-transform:uppercase}
+  .meta::before{content:"// "}
+  .card h3{font-size:1.35rem}
+  .card.featured h3{font-size:clamp(1.7rem,3vw,2.2rem)}
+  .card .ctx{font-size:.93rem;color:var(--body)}
+  .result{border-left:2px solid var(--sky);padding:2px 0 2px 12px;font-size:.92rem;color:var(--text)}
+  .result b{color:var(--sky);font-weight:700}
+  .stack{display:flex;flex-wrap:wrap;gap:6px}
+  .stack span{font-family:"IBM Plex Mono";font-size:.7rem;color:var(--sky2);background:rgba(92,203,255,.06);border:1px solid rgba(92,203,255,.22);padding:3px 8px;border-radius:3px}
+  details.more{margin-top:auto;border-top:1px solid var(--line);padding-top:4px}
+  details.more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:700;font-size:.86rem;color:var(--text)}
+  details.more summary:hover{color:var(--sky)}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::after{content:"+";display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--line2);border-radius:4px;color:var(--sky);font-size:1rem}
+  details.more[open] summary::after{content:"−"}
+  details.more .inner{padding:4px 0 8px;display:grid;gap:14px}
+  .prr h4{font-family:"IBM Plex Mono";font-weight:500;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky);margin-bottom:4px}
+  .prr p,.prr li{font-size:.9rem;color:var(--body)}
+  .prr ul{padding-left:18px}
+  .prr li + li{margin-top:3px}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:44px}
+  .about p{color:var(--body);margin-bottom:14px;max-width:65ch;font-size:1.03rem}
+  .about p b{color:var(--text)}
+  .quote{font-family:"Chakra Petch";font-size:1.5rem;line-height:1.3;color:var(--text);border-left:3px solid var(--sky);padding-left:18px;margin-bottom:24px;max-width:30ch}
+  .side{display:grid;gap:18px;align-self:start}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .box .kick{font-family:"IBM Plex Mono";font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--sky);margin-bottom:10px}
+  .box h3{font-size:1.2rem}
+  .box .sub{color:var(--muted);font-size:.88rem}
+  .box ul{list-style:none}
+  .box li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line2);font-size:.9rem}
+  .box li:last-child{border:none}
+  .box li span:first-child{color:var(--muted)}
+  .box li span:last-child{text-align:right}
+
+  /* PARCOURS */
+  .parcours{display:grid;grid-template-columns:1.35fr 1fr;gap:44px}
+  .col-title{font-size:1.1rem;margin-bottom:24px;display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.5px}
+  .col-title i{width:34px;height:34px;border-radius:6px;display:grid;place-items:center;border:1px solid rgba(92,203,255,.4);color:var(--sky)}
+  .col-title i svg{width:18px;height:18px}
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--sky),var(--line2))}
+  .tl{position:relative;margin-bottom:32px}
+  .tl:last-child{margin-bottom:0}
+  .tl::before{content:"";position:absolute;left:-27px;top:6px;width:11px;height:11px;transform:rotate(45deg);background:var(--bg);border:2px solid var(--sky)}
+  .tl .when{font-family:"IBM Plex Mono";font-size:.72rem;color:var(--sky);letter-spacing:.5px}
+  .tl h3{font-size:1.15rem;margin:4px 0 2px}
+  .tl .where{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+  .tl ul{padding-left:18px;color:var(--body);font-size:.91rem}
+  .tl ul li{margin-bottom:5px}
+  .tl ul li b{color:var(--sky)}
+  .job-head{display:flex;gap:16px;align-items:center;margin-bottom:10px}
+  .co-logo{background:#fff;border-radius:8px;width:118px;height:62px;flex:none;display:grid;place-items:center;padding:8px 12px}
+  .co-logo img{max-height:34px;max-width:100%;object-fit:contain}
+  .co-logo img.tall{max-height:48px}
+  .langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .lang{flex:1;min-width:90px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+  .lang b{display:block;color:var(--sky);font-family:"Chakra Petch";font-size:1.2rem}
+  .lang span{font-size:.78rem;color:var(--muted)}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .skill:hover{border-color:rgba(92,203,255,.4)}
+  .skill h3{font-size:1rem;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .skill h3 i{width:36px;height:36px;border-radius:6px;display:grid;place-items:center;border:1px solid rgba(92,203,255,.4);color:var(--sky)}
+  .skill h3 i svg{width:19px;height:19px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{font-size:.8rem;padding:5px 10px;border-radius:4px;background:#000;border:1px solid var(--line2);color:var(--body)}
+
+  /* CONTACT */
+  .contact{padding:120px 0 96px;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;width:800px;height:800px;left:-300px;bottom:-500px;background:radial-gradient(closest-side,rgba(92,203,255,.14),transparent)}
+  .contact .wrap{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
+  .contact .kicker{font-family:"IBM Plex Mono";font-size:.74rem;color:var(--sky);letter-spacing:2px}
+  .contact .kicker::before{content:"[ "}.contact .kicker::after{content:" ]"}
+  .contact h2{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:700;text-transform:uppercase;line-height:.92;margin-top:14px}
+  .contact h2 span{color:transparent;-webkit-text-stroke:2px var(--sky)}
+  .contact p{color:var(--muted);margin-top:20px;max-width:52ch}
+  .clist{display:grid;gap:10px}
+  .crow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line2);border-radius:8px;background:var(--card);font-size:.95rem;font-weight:600}
+  .crow:hover{border-color:var(--sky)}
+  .crow span{display:flex;align-items:center;gap:10px}
+  .crow svg.ic{color:var(--sky)}
+  .crow small{font-family:"IBM Plex Mono";color:var(--muted);font-size:.7rem}
+  .crow button{background:none;border:1px solid var(--line2);color:var(--sky);border-radius:4px;padding:5px 10px;font-family:"IBM Plex Mono";font-size:.68rem;cursor:pointer}
+  .crow button:hover{border-color:var(--sky)}
+  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.8rem;font-family:"IBM Plex Mono"}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media(max-width:1080px){ .links a .n{display:none} .hmi .hide-sm{display:none} }
+  @media(max-width:900px){
+    .hero .wrap,.about,.parcours,.contact .wrap{grid-template-columns:1fr}
+    .portrait{justify-self:start;width:min(250px,75%);order:-1}
+    .hero{padding:48px 0}
+    .net{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:none}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#000;border-bottom:1px solid var(--line);padding:6px 0}
+    .links.open{display:flex}
+    .links a{padding:13px 24px;border-radius:0}
+    .links a.active::after{display:none}
+    .links a .n{display:inline}
+    .icon-btn{display:grid}
+    .nav-cv{display:none}
+    .grid{grid-template-columns:1fr}
+    .card.featured{display:flex;flex-direction:column}
+    .card.featured .thumb{order:0;min-height:200px;border-left:none;border-bottom:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/><path d="M9 14h6M12 11v6"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h9M7.5 21v-4M7.5 17l5-7M12.5 10l5 1.5M17.5 11.5l2.5-2.5M17.5 11.5l2 2.5"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="12.5" cy="10" r="1.6"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M11 9l-2 3h4l-2 3"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M6 13l3-3 3 2 5-5"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4v11H3v-11Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.36h-4v-4.75c0-1.13-.02-2.59-1.58-2.59-1.58 0-1.82 1.24-1.82 2.5v4.84h-4v-11Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="hmi" aria-hidden="true"><div class="wrap">
+  <span><span class="led"></span>SYSTÈME <span class="ok">EN LIGNE</span></span>
+  <span>PFE 2027 : <span class="ok">DISPONIBLE</span></span>
+  <span class="hide-sm">DURÉE : 6 MOIS</span>
+  <span class="hide-sm">ZONE : MAROC</span>
+  <span class="right">ENSAM MEKNÈS · GEM-DI</span>
+</div></div>
+<nav class="top" aria-label="Navigation principale">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Hassou Othmane, accueil">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11Z" fill="none" stroke="#5ccbff" stroke-width="1.6"/><text x="20" y="25" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="13" fill="#ffffff">OH</text></svg>
+      <span><b>HASSOU OTHMANE</b><small>DIGITALISATION INDUSTRIELLE</small></span>
+    </a>
+    <div class="links" id="links">
+      <a href="#top"><span class="n">01</span>Accueil</a>
+      <a href="#projects"><span class="n">02</span>Projets</a>
+      <a href="#about"><span class="n">03</span>Profil</a>
+      <a href="#parcours"><span class="n">04</span>Parcours</a>
+      <a href="#skills"><span class="n">05</span>Compétences</a>
+      <a href="#contact"><span class="n">06</span>Contact</a>
+    </div>
+    <div class="tools">
+      <a href="CV_Hassou_Othmane.pdf" class="nav-cv" target="_blank" rel="noopener"><svg class="ic" style="width:16px;height:16px"><use href="#i-file"/></svg>CV</a>
+      <button class="icon-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="links"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<!-- HERO -->
+<header class="hero" id="top">
+  <svg class="net" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path id="p1" class="ln" d="M110 34 H560"/>
+    <path id="p2" class="ln" d="M560 34 H620 V300"/>
+    <path id="p3" class="ln" d="M620 300 V590 H880"/>
+    <path id="p4" class="ln" d="M880 590 H1160 V120"/>
+    <g class="node"><rect x="26" y="20" width="84" height="28" rx="3"/><text x="68" y="38" text-anchor="middle">CAPTEUR</text></g>
+    <g class="node"><rect x="520" y="20" width="80" height="28" rx="3"/><text x="560" y="38" text-anchor="middle">PLC S7</text></g>
+    <g class="node fw"><rect x="566" y="286" width="108" height="28" rx="3"/><text x="620" y="304" text-anchor="middle">PARE-FEU</text></g>
+    <g class="node"><rect x="832" y="576" width="96" height="28" rx="3"/><text x="880" y="594" text-anchor="middle">SCADA</text></g>
+    <g class="node"><rect x="1118" y="106" width="84" height="28" rx="3"/><text x="1160" y="124" text-anchor="middle">CLOUD</text></g>
+    <circle class="pk" r="3.2"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+    <circle class="pk" r="3.2"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+    <circle class="pk" r="3.2"><animateMotion dur="3s" begin=".3s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+    <circle class="pk" r="3.2"><animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="tag"><span class="dot"></span>Disponible pour un PFE de 6 mois en 2027</div>
+      <h1>Hassou<span class="l2">Othmane</span></h1>
+      <p class="term" aria-label="Domaines : automatisme, supervision, IIoT, cybersécurité OT"><span class="p">&gt; </span><span id="typed">automatisme Siemens</span><span class="cur" aria-hidden="true"></span></p>
+      <p class="loc"><svg class="ic" style="width:14px;height:14px"><use href="#i-pin"/></svg>MEKNÈS, MAROC · MOBILE AU MAROC</p>
+      <p class="role">Élève ingénieur en 5<sup>e</sup> année à l'ENSAM Meknès, option <b>Digitalisation Industrielle</b>. Je relie les machines aux données et je sécurise le chemin entre les deux, de l'automate au tableau de bord.</p>
+      <div class="btns">
+        <a href="#projects" class="btn primary">Voir mes projets</a>
+        <a href="#contact" class="btn ghost"><svg class="ic"><use href="#i-mail"/></svg>Me contacter</a>
+        <a href="CV_Hassou_Othmane.pdf" class="btn ghost" target="_blank" rel="noopener"><svg class="ic"><use href="#i-file"/></svg>Mon CV</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <span class="corner c-tl" aria-hidden="true"></span><span class="corner c-br" aria-hidden="true"></span>
+      <div class="frame">
+        <img src="images/photo.jpg" alt="Portrait de Hassou Othmane">
+        <figcaption class="cap"><span><b>ENSAM</b> MEKNÈS</span><span>PROMO 2027</span></figcaption>
+      </div>
+      <svg class="border" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0.5 0.5 H91.3 L99.5 9.5 V124.5 H8.7 L0.5 115.5 Z"/></svg>
+    </figure>
+    <div class="stats">
+      <div class="stat" data-tag="QUALITÉ · YAZAKI"><b>98,1 %</b><span>de précision du contrôle qualité par vision IA chez Yazaki</span></div>
+      <div class="stat" data-tag="TEMPS DE DÉTECTION"><b>~2 s</b><span>pour détecter une non-conformité, contre plusieurs minutes</span></div>
+      <div class="stat" data-tag="CYBERSÉCURITÉ OT"><b>3 zones</b><span>IT, DMZ et OT dans l'architecture réseau sécurisée conçue</span></div>
+      <div class="stat" data-tag="INNOVATION"><b>Finaliste</b><span>de la compétition Innova 6 Days avec WATERSEER</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">02 / Réalisations</div>
+        <h2>Projets techniques</h2>
+        <p>Cybersécurité OT, IIoT, automatisme, vision IA et énergie. Ouvrez un projet pour voir le problème traité et ce que j'ai réalisé.</p>
+      </div>
+      <span class="count" id="count">8 projets</span>
+    </div>
+
+    <div class="filters reveal" id="filters" role="group" aria-label="Filtrer les projets">
+      <button aria-pressed="true" data-f="all">Tous</button>
+      <button aria-pressed="false" data-f="cyber">Cybersécurité OT</button>
+      <button aria-pressed="false" data-f="iot">IIoT et cloud</button>
+      <button aria-pressed="false" data-f="auto">Automatisme et supervision</button>
+      <button aria-pressed="false" data-f="ai">IA et robotique</button>
+      <button aria-pressed="false" data-f="meca">Mécanique et énergie</button>
+    </div>
+
+    <div class="grid">
+
+      <article class="card featured reveal" data-cat="cyber auto">
+        <div class="thumb t-cyber"><svg><use href="#i-shield"/></svg><img src="images/projets/cyber.jpg" alt="" onerror="this.remove()"></div>
+        <div class="card-body">
+          <span class="meta">Projet phare · ENSAM Meknès · 2026</span>
+          <h3>Architecture réseau industrielle sécurisée IT / DMZ / OT</h3>
+          <p class="ctx">Segmentation d'un réseau industriel en trois zones et supervision de sécurité, selon l'approche IEC 62443, validées sur un banc d'attaque et de défense.</p>
+          <p class="result">Flux entre zones limités au strict nécessaire, journaux centralisés, <b>incidents détectés et remontés en alerte</b> par Wazuh.</p>
+          <div class="stack"><span>Packet Tracer</span><span>SCALANCE S615</span><span>TIA Portal</span><span>Wazuh</span><span>Syslog</span><span>Factory I/O</span></div>
+          <details class="more"><summary>Voir les détails du projet</summary><div class="inner">
+            <div class="prr"><h4>Problème</h4><p>Un réseau industriel « à plat » expose les automates à toute intrusion venant du réseau bureautique.</p></div>
+            <div class="prr"><h4>Réalisation</h4><ul>
+              <li>Architecture en 3 zones simulée sous Cisco Packet Tracer : plan d'adressage, routage, filtrage inter-zones</li>
+              <li>Pare-feu industriel Siemens SCALANCE S615 configuré sous TIA Portal V16</li>
+              <li>Centralisation des journaux avec Syslog, détection d'incidents avec Wazuh</li>
+              <li>Banc Factory I/O et TIA Portal : scénarios d'attaque et de défense, supervision Node-RED</li></ul></div>
+          </div></details>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="iot cyber">
+        <div class="thumb t-iot"><svg><use href="#i-cloud"/></svg><img src="images/projets/gadziot.jpg" alt="" onerror="this.remove()"></div>
+        <div class="card-body">
+          <span class="meta">Projet métier · 2025 – 2026</span>
+          <h3>Gadz'IoT, plateforme cloud IoT industrielle</h3>
+          <p class="ctx">Supervision multi-clients d'équipements industriels à distance.</p>
+          <p class="result">Dashboard React <b>temps réel</b> avec alertes, données historisées dans PostgreSQL et InfluxDB.</p>
+          <div class="stack"><span>OPC UA</span><span>MQTT</span><span>FastAPI</span><span>React</span><span>AWS</span><span>Docker</span></div>
+          <details class="more"><summary>Voir les détails du projet</summary><div class="inner">
+            <div class="prr"><h4>Problème</h4><p>Centraliser les données de machines hétérogènes sur une plateforme unique, multi-clients et sécurisée.</p></div>
+            <div class="prr"><h4>Réalisation</h4><ul>
+              <li>Automates en OPC UA via KEPServerEX, ESP32 en MQTT</li>
+              <li>VPN WireGuard, broker Mosquitto, déploiement Docker sur AWS EC2</li>
+              <li>API FastAPI avec authentification JWT et 4 rôles</li></ul></div>
+          </div></details>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="ai">
+        <div class="thumb t-ai"><svg><use href="#i-robot"/></svg><img src="images/projets/bras.jpg" alt="" onerror="this.remove()"></div>
+        <div class="card-body">
+          <span class="meta">Projet d'expertise · 2026</span>
+          <h3>Bras robotique à commande vocale et vision IA</h3>
+          <p class="ctx">Saisie autonome d'objets par un bras PincherX-100 piloté à la voix.</p>
+          <p class="result">Commande vocale <b>validée sur le robot réel</b>, saisie autonome des objets détectés.</p>
+          <div class="stack"><span>ROS 2</span><span>YOLOv8</span><span>OpenCV</span><span>MQTT</span><span>Python</span></div>
+          <details class="more"><summary>Voir les détails du projet</summary><div class="inner">
+            <div class="prr"><h4>Problème</h4><p>Faire saisir un objet à partir d'une simple commande vocale, sans position programmée à l'avance.</p></div>
+            <div class="prr"><h4>Réalisation</h4><ul>
+              <li>Chaîne vocale Android, MQTT, ROS 2</li>
+              <li>Détection d'objets YOLOv8 et OpenCV sur caméra IP</li>
+              <li>Passage des pixels aux coordonnées du bras par homographie</li></ul></div>
+          </div></details>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="iot auto cyber">
+        <div class="thumb t-auto"><svg><use href="#i-radio"/></svg><img src="images/projets/banc.jpg" alt="" onerror="this.remove()"></div>
+        <div class="card-body">
+          <span class="meta">Bureau d'études GEDI · 2026</span>
+          <h3>Banc de pompage électromécanique connecté</h3>
+          <p class="ctx">Banc de test industriel supervisé à distance par liaison radio sécurisée.</p>
+          <p class="result">Liaison <b>LoRa de 5 km</b> chiffrée en AES-128-GCM et supervision web en HTTPS.</p>
+          <div class="stack"><span>STM32</span><span>LoRa</span><span>ATV320</span><span>FastAPI</span></div>
+          <details class="more"><summary>Voir les détails du projet</summary><div class="inner">
+            <div class="prr"><h4>Problème</h4><p>Concevoir un banc sûr et le superviser à distance sans exposer les données.</p></div>
+            <div class="prr"><h4>Réalisation</h4><ul>
+              <li>Moteur 1,5 kW, variateur ATV320, protections IEC, arrêt d'urgence ISO 13849-1</li>
+              <li>Mesures courant, tension, vitesse et température sur STM32</li>
+              <li>Supervision web FastAPI et PostgreSQL</li></ul></div>
+          </div></details>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="auto">
+        <div class="thumb t-auto"><svg><use href="#i-gear"/></svg><img src="images/projets/s7.jpg" alt="" onerror="this.remove()"></div>
+        <div class="card-body">
+          <span class="meta">Automatisme · 2025 – 2026</span>
+          <h3>Supervision d'un banc Siemens S7-1200</h3>
+          <p class="ctx">Commande de moteur sur plusieurs réseaux de terrain, supervisée sous WinCC et Node-RED.</p>
+          <p class="result">Dashboard avec jauges, tendances, <b>alertes e-mail</b>, archivage SQL et export Excel.</p>
+          <div class="stack"><span>S7-1200</span><span>TIA Portal</span><span>WinCC</span><span>Profinet</span><span>Node-RED</span></div>
+          <details class="more"><summary>Voir les détails du projet</summary><div class="inner">
+            <div class="prr"><h4>Problème</h4><p>Piloter et superviser un moteur via plusieurs réseaux de terrain, avec historique et alertes.</p></div>
+            <div class="prr"><h4>Réalisation</h4><ul>
+              <li>Programme LADDER sous TIA Portal, réseaux Profinet, Profibus DP et AS-i</li>
+              <li>Variateur Micromaster, IHM WinCC sur pupitre KTP700</li>
+              <li>Partage des données en MQTT</li></ul></div>
+          </div></details>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="iot meca">
+        <div class="thumb t-energy"><svg><use href="#i-bolt"/></svg><img src="images/projets/energie.jpg" alt="" onerror="this.remove()"></div>
+        <div class="card-body">
+          <span class="meta">ENSAM Meknès · 2026</span>
+          <h3>Supervision énergétique d'un département</h3>
+          <p class="ctx">Suivi en temps réel de la consommation électrique d'un département de l'école.</p>
+          <p class="result">Consommation visualisée par zone, <b>anomalies et fuites détectées</b>.</p>
+          <div class="stack"><span>Raspberry Pi</span><span>Node-RED</span><span>IIoT</span><span>3D</span></div>
+          <details class="more"><summary>Voir les détails du projet</summary><div class="inner">
+            <div class="prr"><h4>Problème</h4><p>La facture énergétique était connue, mais pas l'origine des consommations ni les fuites.</p></div>
+            <div class="prr"><h4>Réalisation</h4><ul>
+              <li>Acquisition d'une centrale de mesure sur Raspberry Pi</li>
+              <li>Dashboard Node-RED en temps réel, analyse de la facture</li>
+              <li>Maquette 3D du département pour visualiser la consommation par zone</li></ul></div>
+          </div></details>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="meca">
+        <div class="thumb t-meca"><svg><use href="#i-drop"/></svg><img src="images/projets/waterseer.jpg" alt="" onerror="this.remove()"></div>
+        <div class="card-body">
+          <span class="meta">Finaliste Innova 6 Days</span>
+          <h3>WATERSEER, eau extraite de l'air</h3>
+          <p class="ctx">Chef de projet et responsable de la partie électrique et commande.</p>
+          <p class="result">Présenté au <b>Salon International de l'Agriculture de Meknès</b>.</p>
+          <div class="stack"><span>Gestion de projet</span><span>Électrique</span><span>Commande</span></div>
+          <details class="more"><summary>Voir les détails du projet</summary><div class="inner">
+            <div class="prr"><h4>Problème</h4><p>Produire de l'eau à partir de l'humidité de l'air pour des zones agricoles en manque d'eau.</p></div>
+            <div class="prr"><h4>Réalisation</h4><ul>
+              <li>Pilotage de l'équipe projet</li>
+              <li>Conception de la partie électrique et de la commande</li></ul></div>
+          </div></details>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="meca">
+        <div class="thumb t-meca"><svg><use href="#i-battery"/></svg><img src="images/projets/batterie.jpg" alt="" onerror="this.remove()"></div>
+        <div class="card-body">
+          <span class="meta">Simulation · ENSAM</span>
+          <h3>Module de batterie pour véhicule électrique</h3>
+          <p class="ctx">Étude paramétrique thermique et structurelle d'un module de batterie.</p>
+          <p class="result">Influence des paramètres de conception sur la <b>température et les contraintes</b> quantifiée.</p>
+          <div class="stack"><span>SolidWorks</span><span>ANSYS Fluent</span><span>ANSYS Mechanical</span></div>
+          <details class="more"><summary>Voir les détails du projet</summary><div class="inner">
+            <div class="prr"><h4>Problème</h4><p>Dimensionner un module de batterie qui tienne thermiquement et mécaniquement.</p></div>
+            <div class="prr"><h4>Réalisation</h4><ul>
+              <li>Conception 3D sous SolidWorks</li>
+              <li>Simulations ANSYS Fluent (thermique) et ANSYS Mechanical (structure)</li></ul></div>
+          </div></details>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="kicker">03 / Profil</div><h2>À propos</h2></div></div>
+    <div class="about">
+      <div class="reveal">
+        <p class="quote">Une machine qu'on ne mesure pas, on ne peut ni l'améliorer ni la protéger.</p>
+        <p>Formé en classes préparatoires MP puis en cycle ingénieur à l'ENSAM Meknès, je travaille à l'intersection de l'électromécanique et du numérique. Mon fil conducteur : <b>rendre les installations industrielles observables, connectées et sûres</b>.</p>
+        <p>J'ai programmé des automates Siemens, déployé une plateforme IIoT dans le cloud, mis en place un contrôle qualité par vision IA sur une ligne de production automobile et sécurisé un réseau OT. J'aime mener un projet de bout en bout, du capteur jusqu'au tableau de bord.</p>
+        <p>Je recherche un <b>projet de fin d'études de 6 mois en 2027</b> en digitalisation industrielle, automatisme, supervision ou cybersécurité OT.</p>
+      </div>
+      <div class="side reveal">
+        <div class="box">
+          <div class="kick">Engagement</div>
+          <h3>Club Mécanique ENSAM</h3>
+          <p class="sub">Président · 2025 – 2026</p>
+          <ul style="margin-top:10px">
+            <li><span>Événement</span><span>Responsable MECA'DAY 2025</span></li>
+            <li><span>Rôle</span><span>Chef Contact et Sponsoring</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <div class="kick">En bref</div>
+          <ul>
+            <li><span>Option</span><span>Digitalisation Industrielle</span></li>
+            <li><span>Recherche</span><span>PFE de 6 mois, 2027</span></li>
+            <li><span>Mobilité</span><span>Tout le Maroc</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="kicker">04 / Parcours</div><h2>Expériences et formation</h2></div></div>
+    <div class="parcours">
+      <div class="reveal">
+        <h3 class="col-title"><i><svg><use href="#i-brief"/></svg></i>Expériences professionnelles</h3>
+        <div class="timeline">
+          <div class="tl">
+            <div class="job-head">
+              <div class="co-logo"><img src="images/yazaki.png" alt="Yazaki"></div>
+              <div><div class="when">2026 · STAGE PFA</div><h3>Contrôle qualité par vision embarquée</h3></div>
+            </div>
+            <div class="where">Yazaki Meknès (YMM2), département Production, ligne SA18-D</div>
+            <ul>
+              <li>Système de vision embarquée détectant les <b>défauts de positionnement des terminaux</b> sur les faisceaux</li>
+              <li>Classification d'images (TensorFlow Lite, Edge Impulse) entraînée sur 525 images collectées : <b>98,10 % de précision</b></li>
+              <li>Détection d'une non-conformité ramenée de plusieurs minutes à <b>environ 2 secondes</b>, avec traçabilité par image horodatée</li>
+              <li>Raspberry Pi, API FastAPI (JWT, journal d'audit), PostgreSQL, Docker Compose, <b>aucune perte de données</b> en cas de coupure réseau</li>
+            </ul>
+          </div>
+          <div class="tl">
+            <div class="job-head">
+              <div class="co-logo"><img src="images/ocp.png" alt="OCP Group" class="tall"></div>
+              <div><div class="when">JUILLET 2025 · STAGE D'INITIATION</div><h3>Supervision et suivi de la maintenance</h3></div>
+            </div>
+            <div class="where">OCP, Laverie de Beni Amir</div>
+            <ul>
+              <li>Analyse des besoins de supervision et de maintenance de l'installation</li>
+              <li>Conception d'une <b>interface web</b> de suivi des interventions et de supervision en temps réel</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="col-title"><i><svg><use href="#i-grad"/></svg></i>Formation</h3>
+        <div class="timeline">
+          <div class="tl"><div class="when">2024 – 2027</div><h3>Cycle ingénieur, Génie Électromécanique</h3><div class="where">ENSAM Meknès · option Digitalisation Industrielle</div></div>
+          <div class="tl"><div class="when">2022 – 2024</div><h3>Classes préparatoires aux Grandes Écoles</h3><div class="where">Filière MP (mathématiques et physique)</div></div>
+          <div class="tl"><div class="when">2022</div><h3>Baccalauréat Sciences Physiques</h3><div class="where">Mention Très Bien</div></div>
+        </div>
+        <div class="langs">
+          <div class="lang"><b>AR</b><span>Langue maternelle</span></div>
+          <div class="lang"><b>FR</b><span>C1</span></div>
+          <div class="lang"><b>EN</b><span>B2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="kicker">05 / Compétences</div><h2>Outils et technologies</h2></div></div>
+    <div class="skills">
+      <div class="skill reveal"><h3><i><svg><use href="#i-gear"/></svg></i>Automatisme et supervision</h3><div class="chips"><span>Siemens S7-1200</span><span>TIA Portal</span><span>WinCC / KTP700</span><span>SCADA / IHM</span><span>LADDER</span><span>Grafcet</span><span>Node-RED</span><span>Factory I/O</span><span>Variateurs</span></div></div>
+      <div class="skill reveal"><h3><i><svg><use href="#i-network"/></svg></i>Réseaux industriels</h3><div class="chips"><span>Profinet</span><span>Profibus DP</span><span>AS-i</span><span>OPC UA</span><span>MQTT</span><span>KEPServerEX</span><span>LoRa</span><span>WireGuard</span></div></div>
+      <div class="skill reveal"><h3><i><svg><use href="#i-shield"/></svg></i>Cybersécurité OT</h3><div class="chips"><span>Segmentation IT/DMZ/OT</span><span>SCALANCE S615</span><span>Wazuh</span><span>Syslog</span><span>IEC 62443</span><span>JWT / RBAC</span><span>Journaux d'audit</span></div></div>
+      <div class="skill reveal"><h3><i><svg><use href="#i-code"/></svg></i>Développement et données</h3><div class="chips"><span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>InfluxDB</span><span>Docker</span><span>AWS EC2</span><span>Git</span><span>C / C++</span><span>VBA</span></div></div>
+      <div class="skill reveal"><h3><i><svg><use href="#i-eye"/></svg></i>IA, vision et robotique</h3><div class="chips"><span>TensorFlow Lite</span><span>Edge Impulse</span><span>YOLOv8</span><span>OpenCV</span><span>ROS 2</span></div></div>
+      <div class="skill reveal"><h3><i><svg><use href="#i-chip"/></svg></i>Embarqué</h3><div class="chips"><span>ESP32</span><span>STM32</span><span>Raspberry Pi</span><span>Arduino</span><span>68HC11</span></div></div>
+      <div class="skill reveal"><h3><i><svg><use href="#i-cube"/></svg></i>Conception et simulation</h3><div class="chips"><span>SolidWorks</span><span>ANSYS Mechanical</span><span>ANSYS Fluent</span><span>MATLAB / Simulink</span><span>RDM 6</span></div></div>
+      <div class="skill reveal"><h3><i><svg><use href="#i-monitor"/></svg></i>Maintenance et qualité</h3><div class="chips"><span>Suivi des interventions</span><span>Disponibilité des équipements</span><span>Alertes sur seuils</span><span>Détection de non-conformités</span><span>Traçabilité</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">06 / Contact</div>
+      <h2>Connectons l'atelier <span>aux données.</span></h2>
+      <p>Vous avez un sujet de PFE de 6 mois en 2027 en digitalisation industrielle, automatisme, supervision ou cybersécurité OT ? Écrivez-moi.</p>
+    </div>
+    <div class="clist reveal">
+      <div class="crow"><a href="mailto:hassouothmane16@gmail.com"><span><svg class="ic"><use href="#i-mail"/></svg>hassouothmane16@gmail.com</span></a><button type="button" id="copyMail" data-mail="hassouothmane16@gmail.com">COPIER</button></div>
+      <a class="crow" href="https://www.linkedin.com/in/othmane-hassou" target="_blank" rel="noopener"><span><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="crow" href="CV_Hassou_Othmane.pdf" target="_blank" rel="noopener"><span><svg class="ic"><use href="#i-file"/></svg>Télécharger mon CV</span><small>PDF</small></a>
+      <a class="crow" href="https://github.com/hassouothmane16-star" target="_blank" rel="noopener"><span><svg class="ic"><use href="#i-github"/></svg>GitHub</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="y">2026</span> Hassou Othmane</span><span>Meknès, Maroc</span></div></footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Menu mobile
+  const links = document.getElementById('links'), menuBtn = document.getElementById('menuBtn');
+  menuBtn.onclick = () => { const o = links.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); };
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+
+  // Section active dans le menu
+  const navLinks = [...links.querySelectorAll('a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  ['top','projects','about','parcours','skills','contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+  // Texte tapé dans le terminal
+  const words = ['automatisme Siemens', 'supervision SCADA', 'IIoT et cloud', 'cybersécurité OT', 'vision par IA'];
+  const typed = document.getElementById('typed');
+  if (!reduce) {
+    let w = 0, i = words[0].length, del = true;
+    (function tick(){
+      const word = words[w];
+      i += del ? -1 : 1;
+      typed.textContent = word.slice(0, i);
+      let d = del ? 35 : 75;
+      if (!del && i === word.length) { del = true; d = 1800; }
+      else if (del && i === 0) { del = false; w = (w + 1) % words.length; d = 300; }
+      setTimeout(tick, d);
+    })();
+  }
+
+  // Filtres projets
+  const btns = document.querySelectorAll('#filters button'), count = document.getElementById('count');
+  btns.forEach(b => b.onclick = () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f; let n = 0;
+    document.querySelectorAll('.card').forEach(c => {
+      const show = f === 'all' || c.dataset.cat.split(' ').includes(f);
+      c.hidden = !show; if (show) { n++; c.classList.add('in'); }
+    });
+    count.textContent = n + ' projet' + (n > 1 ? 's' : '');
+  });
+
+  // Copier l'e-mail
+  const cp = document.getElementById('copyMail');
+  cp.onclick = async () => {
+    try { await navigator.clipboard.writeText(cp.dataset.mail); cp.textContent = 'COPIÉ'; }
+    catch (e) { cp.textContent = 'ÉCHEC'; }
+    setTimeout(() => cp.textContent = 'COPIER', 1800);
+  };
+
+  // Apparition au défilement
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .1});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+</script>
+</body>
+</html>
